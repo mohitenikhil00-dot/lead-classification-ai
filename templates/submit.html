@@ -1,0 +1,77 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-card wide">
+    <h2>Submit New Lead</h2>
+
+    <form method="POST">
+        <div class="form-grid">
+
+            <div>
+                <label>Contact Name *</label>
+                <input type="text" name="contact_name" required>
+            </div>
+
+            <div>
+                <label>Email *</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div>
+                <label>Phone Number</label>
+                <input type="text" name="phone">
+            </div>
+
+            <div>
+                <label>Company</label>
+                <input type="text" name="company">
+            </div>
+
+            <div>
+                <label>Product / Service Interest</label>
+                <select name="interest">
+                    <option>Software</option>
+                    <option>Hardware</option>
+                    <option>Consulting</option>
+                    <option>Marketing</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Estimated Budget (₹)</label>
+                <input type="number" name="budget"
+                       min="0" step="0.01" value="0" required>
+            </div>
+
+            <div>
+                <label>Purchase Timeline</label>
+                <select name="timeline">
+                    <option>Immediate</option>
+                    <option>Within 7 days</option>
+                    <option>Within 30 days</option>
+                    <option>Within 90 days</option>
+                    <option>Later</option>
+                    <option>Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Customer Engagement</label>
+                <select name="engagement">
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                </select>
+            </div>
+
+        </div>
+
+        <label>Additional Notes</label>
+        <textarea name="notes" rows="4"></textarea>
+
+        <button class="btn full" type="submit">Submit Lead</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <span class="tag">Machine Learning Powered</span>
+    <h1>AI Based Lead Classification System</h1>
+    <p>
+        Submit customer leads, classify them into Hot, Warm and Cold,
+        and manage your sales pipeline with an AI-assisted dashboard.
+    </p>
+
+    <div class="hero-actions">
+        <a class="btn" href="{{ url_for('register') }}">Customer Register</a>
+        <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+    </div>
+</section>
+
+<section class="feature-grid">
+    <div class="panel">
+        <h3>Customer Portal</h3>
+        <p>Customers can register, login and submit their leads.</p>
+    </div>
+    <div class="panel">
+        <h3>Random Forest ML</h3>
+        <p>Historical confirmed leads can be used to train the model.</p>
+    </div>
+    <div class="panel">
+        <h3>Admin Dashboard</h3>
+        <p>Admin can review, classify and update submitted leads.</p>
+    </div>
+</section>
+{% endblock %}

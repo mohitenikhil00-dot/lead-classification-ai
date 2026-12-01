@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h2>Customer Dashboard</h2>
+        <p>Welcome, {{ session.get('name') }}</p>
+    </div>
+    <a class="btn" href="{{ url_for('submit') }}">+ Submit New Lead</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span>Total Leads</span>
+        <strong>{{ total }}</strong>
+    </div>
+    <div class="stat-card hot">
+        <span>Hot Leads</span>
+        <strong>{{ hot }}</strong>
+    </div>
+    <div class="stat-card warm">
+        <span>Warm Leads</span>
+        <strong>{{ warm }}</strong>
+    </div>
+    <div class="stat-card cold">
+        <span>Cold Leads</span>
+        <strong>{{ cold }}</strong>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>My Submitted Leads</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Contact</th>
+                    <th>Company</th>
+                    <th>Budget</th>
+                    <th>ML Category</th>
+                    <th>Confidence</th>
+                    <th>Model</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for lead in leads %}
+                <tr>
+                    <td>{{ lead.id }}</td>
+                    <td>
+                        {{ lead.contact_name }}<br>
+                        <small>{{ lead.email }}</small>
+                    </td>
+                    <td>{{ lead.company or '-' }}</td>
+                    <td>₹{{ "%.2f"|format(lead.budget or 0) }}</td>
+                    <td>
+                        <span class="pill {{ (lead.category or 'Cold')|lower }}">
+                            {{ lead.category }}
+                        </span>
+                    </td>
+                    <td>{{ "%.1f"|format(lead.confidence or 0) }}%</td>
+                    <td>{{ lead.classification_source }}</td>
+                    <td>{{ lead.status }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8">No leads submitted yet.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

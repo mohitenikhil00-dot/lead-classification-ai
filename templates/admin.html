@@ -1,0 +1,130 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h2>Admin Dashboard</h2>
+        <p>Welcome, {{ session.get('name') }}</p>
+    </div>
+    <span class="tag">Administrator</span>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span>Total Leads</span>
+        <strong>{{ total }}</strong>
+    </div>
+    <div class="stat-card hot">
+        <span>Hot Leads</span>
+        <strong>{{ hot }}</strong>
+    </div>
+    <div class="stat-card warm">
+        <span>Warm Leads</span>
+        <strong>{{ warm }}</strong>
+    </div>
+    <div class="stat-card cold">
+        <span>Cold Leads</span>
+        <strong>{{ cold }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Confirmed Labels</span>
+        <strong>{{ labelled }}</strong>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>All Customer Leads</h3>
+    <p class="muted">
+        Confirm the actual category after reviewing each lead.
+        These labels are used for Random Forest training.
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Lead Details</th>
+                    <th>Budget</th>
+                    <th>Prediction</th>
+                    <th>Confidence</th>
+                    <th>Actual Category</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for lead in leads %}
+                <tr>
+                    <td>{{ lead.id }}</td>
+
+                    <td>{{ lead.customer_name }}</td>
+
+                    <td>
+                        <strong>{{ lead.contact_name }}</strong><br>
+                        <small>{{ lead.email }}</small><br>
+                        <small>{{ lead.phone }}</small><br>
+                        <small>{{ lead.interest }}</small>
+                    </td>
+
+                    <td>₹{{ "%.2f"|format(lead.budget or 0) }}</td>
+
+                    <td>
+                        <span class="pill {{ (lead.category or 'Cold')|lower }}">
+                            {{ lead.category }}
+                        </span>
+                        <br>
+                        <small>{{ lead.classification_source }}</small>
+                    </td>
+
+                    <td>{{ "%.1f"|format(lead.confidence or 0) }}%</td>
+
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('label_lead', lead_id=lead.id) }}">
+                            <select name="actual_category" required>
+                                <option value="">Select</option>
+                                <option value="Hot"
+                                    {% if lead.actual_category == 'Hot' %}selected{% endif %}>
+                                    Hot
+                                </option>
+                                <option value="Warm"
+                                    {% if lead.actual_category == 'Warm' %}selected{% endif %}>
+                                    Warm
+                                </option>
+                                <option value="Cold"
+                                    {% if lead.actual_category == 'Cold' %}selected{% endif %}>
+                                    Cold
+                                </option>
+                            </select>
+                            <button class="small-btn" type="submit">Save</button>
+                        </form>
+                    </td>
+
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('update_status', lead_id=lead.id) }}">
+                            <select name="status">
+                                {% for item in ['New', 'Contacted', 'Qualified', 'Converted', 'Lost'] %}
+                                    <option value="{{ item }}"
+                                        {% if lead.status == item %}selected{% endif %}>
+                                        {{ item }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <button class="small-btn" type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8">No leads have been submitted.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
